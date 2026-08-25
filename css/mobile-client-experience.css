@@ -1,0 +1,461 @@
+/* ============================================================
+   MAITRA MOBILE CLIENT EXPERIENCE
+   Final mobile-only presentation layer.
+   IMPORTANT: all rules are scoped to <=700px so the approved
+   desktop/computer experience remains unchanged.
+   ============================================================ */
+
+@media (max-width: 700px) {
+  :root {
+    --cx-navy: #0b2947;
+    --cx-navy-deep: #071f37;
+    --cx-yellow: #ffbd00;
+    --cx-white: #ffffff;
+    --cx-nav-h: 84px;
+    --cx-safe-bottom: max(10px, env(safe-area-inset-bottom));
+    --cx-side: clamp(14px, 5vw, 22px);
+  }
+
+  /* ----------------------------------------------------------
+     TOP MOBILE HEADER — dark translucent hamburger over the hero
+     ---------------------------------------------------------- */
+  .site-header {
+    padding: max(10px, env(safe-area-inset-top)) var(--cx-side) 0 !important;
+    z-index: 1800 !important;
+  }
+
+  .site-header .nav-toggle {
+    width: 54px !important;
+    height: 54px !important;
+    border: 2px solid rgba(255,189,0,.92) !important;
+    border-radius: 11px !important;
+    background: rgba(7,31,55,.52) !important;
+    color: #fff !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.24) !important;
+    backdrop-filter: blur(7px) !important;
+    -webkit-backdrop-filter: blur(7px) !important;
+  }
+
+  .site-header .nav-toggle:hover,
+  .site-header .nav-toggle:focus-visible,
+  .site-header.is-menu-open .nav-toggle {
+    border-color: var(--cx-yellow) !important;
+    background: rgba(7,31,55,.76) !important;
+    color: #fff !important;
+  }
+
+  .site-header .nav-toggle .icon {
+    width: 29px !important;
+    height: 29px !important;
+  }
+
+  /* ----------------------------------------------------------
+     HERO — reproduce the supplied portrait/mobile composition
+     without changing the desktop hero.
+     ---------------------------------------------------------- */
+  .hero {
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
+    height: 100svh !important;
+    height: 100dvh !important;
+  }
+
+  .hero-video,
+  .hero-poster {
+    object-position: 50% 48% !important;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(4,22,39,.34) 0%,
+        rgba(4,22,39,.10) 22%,
+        rgba(4,22,39,.18) 50%,
+        rgba(4,22,39,.58) 74%,
+        rgba(4,22,39,.72) 100%),
+      linear-gradient(90deg,
+        rgba(4,22,39,.18) 0%,
+        rgba(4,22,39,.03) 52%,
+        rgba(4,22,39,.14) 100%) !important;
+  }
+
+  .hero-grid-bg {
+    opacity: .035 !important;
+  }
+
+  .hero-content {
+    width: calc(100% - 2 * var(--cx-side)) !important;
+    max-width: 430px !important;
+    height: 100% !important;
+    padding: calc(max(10px, env(safe-area-inset-top)) + 8px) 0
+             calc(var(--cx-nav-h) + 170px + var(--cx-safe-bottom)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-brand-row {
+    min-height: 126px !important;
+    height: 126px !important;
+    display: block !important;
+    position: relative !important;
+  }
+
+  .hero-brand {
+    top: 2px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: clamp(100px, 27vw, 122px) !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+
+  .hero-eyebrow {
+    display: none !important;
+  }
+
+  .hero-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: auto 0 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .hero-kicker {
+    position: relative !important;
+    margin: 0 0 38px !important;
+    color: var(--cx-yellow) !important;
+    font-size: clamp(.64rem, 2.55vw, .82rem) !important;
+    line-height: 1.25 !important;
+    letter-spacing: .16em !important;
+    text-align: center !important;
+  }
+
+  .hero-kicker::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 5px;
+    margin: 13px auto 0;
+    border-radius: 99px;
+    background: var(--cx-yellow);
+    box-shadow: 0 3px 10px rgba(255,189,0,.25);
+  }
+
+  .hero-title {
+    width: 100% !important;
+    max-width: 12.5ch !important;
+    margin: 0 auto 30px !important;
+    font-size: clamp(2.35rem, 11.9vw, 3.7rem) !important;
+    line-height: .92 !important;
+    letter-spacing: -.055em !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+  }
+
+  .hero-title .mobile-break {
+    display: inline !important;
+  }
+
+  .hero-support {
+    width: min(100%, 31ch) !important;
+    max-width: 31ch !important;
+    margin: 0 auto !important;
+    font-size: clamp(.86rem, 3.05vw, 1.03rem) !important;
+    line-height: 1.62 !important;
+    text-align: center !important;
+    color: rgba(255,255,255,.95) !important;
+    text-shadow: 0 3px 14px rgba(0,0,0,.42) !important;
+  }
+
+  .hero-actions {
+    display: none !important;
+  }
+
+  /* ----------------------------------------------------------
+     BOTTOM NAV — full-width white mobile app navigation.
+     Desktop command dock remains untouched.
+     ---------------------------------------------------------- */
+  .hero-command-dock {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: calc(var(--cx-nav-h) + var(--cx-safe-bottom)) !important;
+    min-height: calc(var(--cx-nav-h) + var(--cx-safe-bottom)) !important;
+    max-height: calc(var(--cx-nav-h) + var(--cx-safe-bottom)) !important;
+    padding: 0 0 var(--cx-safe-bottom) !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 28px 28px 0 0 !important;
+    background: rgba(255,255,255,.98) !important;
+    box-shadow: 0 -8px 32px rgba(4,24,43,.20) !important;
+    backdrop-filter: blur(16px) saturate(125%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(125%) !important;
+    z-index: 1600 !important;
+    overflow: visible !important;
+    contain: layout paint !important;
+  }
+
+  .hero-command-dock::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 66px;
+    height: 18px;
+    transform: translateX(-50%);
+    border-radius: 12px 12px 0 0;
+    background: #fff;
+    box-shadow: 0 -2px 4px rgba(4,24,43,.04);
+  }
+
+  .hero-command-label {
+    display: none !important;
+  }
+
+  .hero-command-actions {
+    width: 100% !important;
+    height: var(--cx-nav-h) !important;
+    min-height: var(--cx-nav-h) !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0,1fr)) !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  .hero-command-item,
+  .hero-command-item:hover,
+  .hero-command-item:focus-visible {
+    position: relative !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: var(--cx-nav-h) !important;
+    min-height: var(--cx-nav-h) !important;
+    padding: 8px 3px 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--cx-navy) !important;
+    text-align: center !important;
+    transform: none !important;
+    border-radius: 16px !important;
+  }
+
+  .hero-command-item > span:not(.mobile-nav-icon) {
+    display: none !important;
+  }
+
+  .hero-command-item .mobile-nav-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 39px !important;
+    height: 39px !important;
+    flex: 0 0 39px !important;
+    color: var(--cx-navy) !important;
+  }
+
+  .hero-command-item .mobile-nav-icon svg {
+    width: 29px !important;
+    height: 29px !important;
+    display: block !important;
+  }
+
+  .hero-command-item strong {
+    display: block !important;
+    margin: 0 !important;
+    font-size: clamp(.53rem, 2.0vw, .66rem) !important;
+    line-height: 1.05 !important;
+    letter-spacing: .015em !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    color: inherit !important;
+  }
+
+  .hero-command-item em {
+    display: none !important;
+  }
+
+  .hero-command-item.is-primary {
+    background: transparent !important;
+    color: var(--cx-navy) !important;
+  }
+
+  .hero-command-item.is-current {
+    background: var(--cx-yellow) !important;
+    color: var(--cx-navy) !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important;
+  }
+
+  /* On the landing screen no navigation item is semantically active. */
+  body:not(:has(.panel-shell:not([hidden]))) .hero-command-item.is-current {
+    background: transparent !important;
+  }
+
+  .hero-command-item.is-current .mobile-nav-icon,
+  .hero-command-item.is-current strong {
+    color: var(--cx-navy) !important;
+  }
+
+  /* ----------------------------------------------------------
+     PROJECT ASSIST — wide CTA floating directly above the dock.
+     ---------------------------------------------------------- */
+  .project-assist-float {
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(var(--cx-nav-h) + var(--cx-safe-bottom) + 28px) !important;
+    transform: translateX(-50%) !important;
+    width: min(338px, calc(100vw - 48px)) !important;
+    min-width: 0 !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    padding: 7px !important;
+    display: grid !important;
+    grid-template-columns: 58px minmax(0,1fr) 26px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    border: 2px solid var(--cx-yellow) !important;
+    border-radius: 12px !important;
+    background: rgba(6,29,53,.96) !important;
+    color: #fff !important;
+    box-shadow: 0 14px 34px rgba(4,24,43,.30) !important;
+    z-index: 1550 !important;
+  }
+
+  .project-assist-float:hover,
+  .project-assist-float:focus-visible {
+    background: rgba(6,29,53,.98) !important;
+    border-color: #ffd34a !important;
+    color: #fff !important;
+    transform: translateX(-50%) translateY(-2px) !important;
+  }
+
+  .project-assist-float-icon {
+    width: 58px !important;
+    height: 58px !important;
+    flex: 0 0 58px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 5px !important;
+    background: var(--cx-yellow) !important;
+    color: var(--cx-navy) !important;
+    font: 800 2rem/1 Arial, sans-serif !important;
+  }
+
+  .project-assist-float > span:nth-child(2) {
+    display: block !important;
+    color: #fff !important;
+    font: 800 .78rem/1 var(--font-mono) !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+
+  .project-assist-float-arrow {
+    display: grid !important;
+    place-items: center !important;
+    color: var(--cx-yellow) !important;
+    font: 500 2rem/1 Arial, sans-serif !important;
+  }
+
+  /* Internal experience panels retain their existing full-screen priority. */
+  body:has(.panel-shell:not([hidden])) .hero-command-dock,
+  body:has(.lightbox:not([hidden])) .hero-command-dock,
+  body:has(#mobileMenu:not([hidden])) .hero-command-dock {
+    display: none !important;
+  }
+
+  body:has(.panel-shell:not([hidden])) .project-assist-float,
+  body:has(.modal-shell:not([hidden])) .project-assist-float,
+  body:has(.lightbox:not([hidden])) .project-assist-float,
+  body:has(#mobileMenu:not([hidden])) .project-assist-float {
+    display: none !important;
+  }
+
+  /* Internal panels need breathing room above the persistent dock. */
+  .panel-body {
+    padding-bottom: calc(120px + var(--cx-safe-bottom)) !important;
+  }
+
+  /* ----------------------------------------------------------
+     TEAM PANEL — preserve the large desktop portrait concept,
+     but make the active profile usable on a phone.
+     ---------------------------------------------------------- */
+  .team-showcase {
+    padding-bottom: calc(120px + var(--cx-safe-bottom)) !important;
+  }
+
+  .team-feature-visual.is-photo img {
+    object-position: center 28% !important;
+  }
+
+  /* ----------------------------------------------------------
+     MENU — the hamburger remains the secondary/mobile utility.
+     ---------------------------------------------------------- */
+  .mobile-menu {
+    z-index: 1700 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  :root { --cx-nav-h: 80px; }
+
+  .hero-brand-row { min-height: 116px !important; height: 116px !important; }
+  .hero-kicker { margin-bottom: 28px !important; }
+  .hero-title { font-size: clamp(2.15rem, 11.8vw, 3.1rem) !important; margin-bottom: 24px !important; }
+  .hero-support { font-size: .82rem !important; line-height: 1.55 !important; }
+  .project-assist-float { height: 66px !important; min-height: 66px !important; grid-template-columns: 52px minmax(0,1fr) 22px !important; }
+  .project-assist-float-icon { width: 52px !important; height: 52px !important; flex-basis: 52px !important; }
+  .hero-command-item .mobile-nav-icon { width: 34px !important; height: 34px !important; flex-basis: 34px !important; }
+  .hero-command-item .mobile-nav-icon svg { width: 25px !important; height: 25px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-command-item,
+  .project-assist-float { transition: none !important; }
+}
+
+/* ============================================================
+   DESKTOP TEAM PORTRAIT CONTAINMENT
+   Keep the approved portrait fully inside its feature frame.
+   Do not crop the source image or let hover scaling push it
+   outside the left-hand box.
+   ============================================================ */
+@media (min-width: 761px) {
+  .team-feature,
+  .team-feature-visual {
+    overflow: hidden !important;
+  }
+
+  .team-feature-visual {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+  }
+
+  .team-feature-visual.is-photo img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    transform: none !important;
+  }
+
+  .team-feature:hover .team-feature-visual.is-photo img {
+    transform: none !important;
+  }
+}
